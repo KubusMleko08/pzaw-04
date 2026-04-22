@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <%- include('partials/head') %>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+    <main class="container">
+      <%- include('partials/messages') %>
+      <h1><%= title %></h1>
+      <% if (errors && errors.length) { %>
+        <div class="alert alert-error" role="alert">
+          <ul>
+            <% errors.forEach(function (err) { %>
+              <li><%= err %></li>
+            <% }); %>
+          </ul>
+        </div>
+      <% } %>
+      <form method="post" action="<%= action %>" class="stack-form">
+        <label>
+          Tytuł
+          <input type="text" name="title" value="<%= entry.title || '' %>" maxlength="200" required />
+        </label>
+        <label>
+          Treść
+          <textarea name="content" rows="8" maxlength="5000" required><%= entry.content || '' %></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit">Zapisz</button>
+          <% if (user && user.role === 'admin' && action.indexOf('/edit') !== -1) { %>
+            <a href="/admin">Anuluj (wróć do panelu admina)</a>
+          <% } else { %>
+            <a href="/entries">Anuluj</a>
+          <% } %>
+        </div>
+      </form>
+    </main>
+    <%- include('partials/footer') %>
+  </body>
+</html>

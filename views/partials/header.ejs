@@ -1,0 +1,20 @@
+<header class="site-header">
+  <a href="/" class="logo">TreningLog</a>
+  <nav class="nav">
+    <a href="/">Strona główna</a>
+    <% if (user) { %>
+      <a href="/entries">Moje wpisy</a>
+      <a href="/entries/new">Nowy wpis</a>
+      <% if (user.role === 'admin') { %>
+        <a href="/admin">Panel admina</a>
+      <% } %>
+      <form class="inline-form" method="post" action="/logout">
+        <button type="submit" class="link-button">Wyloguj</button>
+      </form>
+      <span class="user-pill"><%= user.login %></span>
+    <% } else { %>
+      <a href="/login">Logowanie</a>
+      <a href="/register">Rejestracja</a>
+    <% } %>
+  </nav>
+</header>

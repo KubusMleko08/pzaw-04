@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <%- include('partials/head') %>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+    <main class="container">
+      <%- include('partials/messages') %>
+      <h1>TreningLog</h1>
+      <p class="lead">Dziennik krótkich wpisów treningowych. Zaloguj się, aby dodawać i przeglądać swoje wpisy.</p>
+      <ul class="link-list">
+        <li><a href="/login">Logowanie</a></li>
+        <li><a href="/register">Rejestracja</a></li>
+        <li><a href="/entries">Lista wpisów (wymaga logowania)</a></li>
+      </ul>
+    </main>
+    <%- include('partials/footer') %>
+  </body>
+</html>

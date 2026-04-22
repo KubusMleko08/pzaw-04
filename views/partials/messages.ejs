@@ -1,0 +1,13 @@
+<% if (typeof logoutOk !== 'undefined' && logoutOk) { %>
+  <div class="alert alert-success" role="status">Wylogowano pomyślnie.</div>
+<% } %>
+<% if (typeof successFlash !== 'undefined' && successFlash && successFlash.length) { %>
+  <% successFlash.forEach(function (msg) { %>
+    <div class="alert alert-success" role="status"><%= msg %></div>
+  <% }); %>
+<% } %>
+<% if (typeof errorFlash !== 'undefined' && errorFlash && errorFlash.length) { %>
+  <% errorFlash.forEach(function (msg) { %>
+    <div class="alert alert-error" role="alert"><%= msg %></div>
+  <% }); %>
+<% } %>

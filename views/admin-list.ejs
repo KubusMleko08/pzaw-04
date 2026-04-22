@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <%- include('partials/head') %>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+    <main class="container">
+      <%- include('partials/messages') %>
+      <h1><%= title %></h1>
+      <p>Wszystkie wpisy użytkowników. Możesz edytować i usuwać dowolny rekord.</p>
+      <% if (!entries || !entries.length) { %>
+        <p>Brak wpisów w bazie.</p>
+      <% } else { %>
+        <ul class="entry-cards">
+          <% entries.forEach(function (e) { %>
+            <li class="entry-card">
+              <h2><%= e.title %></h2>
+              <p class="meta">Autor: <strong><%= e.ownerLogin %></strong> · Utworzono: <%= e.createdAt %> · Zmiana: <%= e.updatedAt %></p>
+              <div class="entry-body"><%= e.content %></div>
+              <div class="entry-actions">
+                <a href="/entries/<%= e.id %>/edit">Edytuj</a>
+                <form method="post" action="/entries/<%= e.id %>/delete" class="inline-form" onsubmit="return confirm('Usunąć ten wpis?');">
+                  <button type="submit" class="danger">Usuń</button>
+                </form>
+              </div>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </main>
+    <%- include('partials/footer') %>
+  </body>
+</html>
